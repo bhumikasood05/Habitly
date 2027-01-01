@@ -1,0 +1,1164 @@
+/* ==========================================================================
+   Habitly — CodGen Frontend Development Internship (Week 1)
+   Pure CSS3 Stylesheet | Zero Frameworks | 8px Spacing System
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Design Tokens
+   -------------------------------------------------------------------------- */
+:root {
+  /* CodGen Brand Palette */
+  --color-navy: #0B1F3A;
+  --color-navy-light: #132E54;
+  --color-navy-muted: #1E3A5F;
+  --color-teal: #14B8A6;
+  --color-teal-dark: #0D9488;
+  --color-teal-soft: #CCFBF1;
+  --color-teal-tint: #F0FDFA;
+
+  /* Neutrals */
+  --color-bg: #F8FAFC;
+  --color-surface: #FFFFFF;
+  --color-border: #E2E8F0;
+  --color-border-strong: #CBD5E1;
+  --color-text: #0F172A;
+  --color-text-secondary: #475569;
+  --color-text-muted: #64748B;
+  --color-track: #E2E8F0;
+
+  /* Status Accents */
+  --color-amber-soft: #FEF3C7;
+  --color-amber-text: #92400E;
+  --color-blue-soft: #E0F2FE;
+  --color-indigo-soft: #E0E7FF;
+  --color-rose-soft: #FFE4E6;
+  --color-purple-soft: #F3E8FF;
+
+  /* Typography */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* 8px Spacing System */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
+  --space-8: 64px;
+
+  /* Geometry & Elevation */
+  --radius-card: 12px;
+  --radius-control: 8px;
+  --radius-pill: 9999px;
+
+  --shadow-sm: 0 1px 2px rgba(11, 31, 58, 0.05);
+  --shadow-card: 0 1px 3px rgba(11, 31, 58, 0.06), 0 8px 24px rgba(11, 31, 58, 0.05);
+  --shadow-hover: 0 4px 12px rgba(11, 31, 58, 0.08), 0 16px 32px rgba(11, 31, 58, 0.08);
+  --transition: 0.2s ease;
+}
+
+/* --------------------------------------------------------------------------
+   2. Reset & Base
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  background-image:
+    radial-gradient(circle at 0% 0%, rgba(20, 184, 166, 0.06), transparent 38%),
+    radial-gradient(circle at 100% 0%, rgba(11, 31, 58, 0.05), transparent 34%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+h1, h2, h3, p, ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  background-color: var(--color-navy);
+  color: var(--color-surface);
+  border-radius: var(--radius-control);
+  font-size: 14px;
+  font-weight: 600;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  top: var(--space-2);
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--space-2);
+}
+
+/* --------------------------------------------------------------------------
+   3. Header & Navigation
+   -------------------------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-2);
+  padding-top: var(--space-2);
+  padding-bottom: var(--space-2);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.brand-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.brand-name {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--color-navy);
+}
+
+.brand-tagline {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.site-nav {
+  order: 3;
+  width: 100%;
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-1);
+}
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 4px;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-1) var(--space-1);
+  border-radius: var(--radius-control);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+  transition: color var(--transition), background-color var(--transition);
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+  color: var(--color-navy);
+  background-color: var(--color-bg);
+}
+
+.nav-link--active {
+  color: var(--color-navy);
+  background-color: var(--color-teal-tint);
+  box-shadow: inset 0 0 0 1px rgba(20, 184, 166, 0.25);
+}
+
+.header-meta {
+  display: flex;
+  align-items: center;
+}
+
+.date-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-navy);
+  white-space: nowrap;
+}
+
+.date-icon {
+  color: var(--color-teal-dark);
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   4. Main Layout & Shared Card Styles
+   -------------------------------------------------------------------------- */
+.main-content {
+  flex: 1;
+  padding: var(--space-3) 0 var(--space-6);
+}
+
+.card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-1);
+  margin-bottom: var(--space-2);
+}
+
+.section-title {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-navy);
+}
+
+.section-subtitle {
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.section-meta {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.count-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px var(--space-2);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-navy);
+  color: var(--color-surface);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* --------------------------------------------------------------------------
+   5. Hero / Greeting Band
+   -------------------------------------------------------------------------- */
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  margin-bottom: var(--space-4);
+  background: linear-gradient(135deg, var(--color-navy) 0%, var(--color-navy-light) 100%);
+  border-radius: var(--radius-card);
+  color: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  top: -64px;
+  right: -64px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(20, 184, 166, 0.28) 0%, rgba(20, 184, 166, 0) 70%);
+  pointer-events: none;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: var(--space-1);
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(20, 184, 166, 0.18);
+  color: #5EEAD4;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.hero-title {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: var(--color-surface);
+}
+
+.hero-subtitle {
+  margin-top: var(--space-1);
+  max-width: 56ch;
+  font-size: 15px;
+  color: #CBD5E1;
+}
+
+.hero-subtitle strong {
+  color: #FFFFFF;
+}
+
+.hero-badge {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  align-self: flex-start;
+  padding: 12px var(--space-2);
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius-card);
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--color-teal);
+  box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.25);
+  flex-shrink: 0;
+}
+
+.hero-badge-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.hero-badge-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #94A3B8;
+}
+
+.hero-badge-value {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-surface);
+}
+
+/* --------------------------------------------------------------------------
+   6. Summary Statistics Cards
+   -------------------------------------------------------------------------- */
+.stats-section {
+  margin-bottom: var(--space-4);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-2);
+}
+
+.stat-card {
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-2);
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--color-border-strong);
+}
+
+.stat-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.stat-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.stat-value {
+  margin-top: var(--space-1);
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--color-navy);
+}
+
+.stat-value-muted {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.stat-value-unit {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.stat-icon--teal {
+  background-color: var(--color-teal-tint);
+  color: var(--color-teal-dark);
+  border: 1px solid rgba(20, 184, 166, 0.25);
+}
+
+/* Pure CSS Conic-Gradient Progress Rings */
+.progress-ring {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.progress-ring--streak {
+  background: conic-gradient(var(--color-navy) 0% 80%, var(--color-track) 80% 100%);
+}
+
+.progress-ring--week {
+  background: conic-gradient(var(--color-teal) 0% 78%, var(--color-track) 78% 100%);
+}
+
+.progress-ring-inner {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: var(--color-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-navy);
+}
+
+.stat-visual {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.segmented-bar {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+
+.segment {
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-track);
+}
+
+.segment--filled {
+  background: linear-gradient(90deg, var(--color-teal-dark), var(--color-teal));
+}
+
+.stat-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px var(--space-1);
+}
+
+.stat-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.stat-pill--teal {
+  background-color: var(--color-teal-soft);
+  color: #115E59;
+}
+
+.stat-pill--navy {
+  background-color: #E2E8F0;
+  color: var(--color-navy);
+}
+
+.stat-hint {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   7. Shared Progress Bars
+   -------------------------------------------------------------------------- */
+.progress-track {
+  width: 100%;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-track);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--color-teal-dark), var(--color-teal));
+}
+
+.progress-fill--60 { width: 60%; }
+.progress-fill--65 { width: 65%; }
+.progress-fill--78 { width: 78%; }
+.progress-fill--80 { width: 80%; }
+.progress-fill--85 { width: 85%; }
+.progress-fill--100 { width: 100%; }
+
+/* --------------------------------------------------------------------------
+   8. Habit Cards Grid
+   -------------------------------------------------------------------------- */
+.habits-section {
+  margin-bottom: var(--space-4);
+}
+
+.habits-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-2);
+}
+
+.habit-card {
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.habit-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background-color: transparent;
+  transition: background-color var(--transition);
+}
+
+.habit-card--done::before {
+  background-color: var(--color-teal);
+}
+
+.habit-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--color-border-strong);
+}
+
+.habit-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1);
+}
+
+.habit-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.habit-icon--books { background-color: var(--color-indigo-soft); }
+.habit-icon--water { background-color: var(--color-blue-soft); }
+.habit-icon--exercise { background-color: var(--color-rose-soft); }
+.habit-icon--meditation { background-color: var(--color-purple-soft); }
+.habit-icon--coding { background-color: var(--color-teal-tint); border: 1px solid rgba(20, 184, 166, 0.2); }
+
+.habit-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.habit-status--done {
+  background-color: var(--color-teal-soft);
+  color: #115E59;
+}
+
+.habit-status--pending {
+  background-color: var(--color-amber-soft);
+  color: var(--color-amber-text);
+}
+
+.habit-body {
+  flex: 1;
+}
+
+.habit-title {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--color-navy);
+}
+
+.habit-description {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--color-text-secondary);
+}
+
+.habit-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1);
+}
+
+.streak-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-navy);
+}
+
+.streak-badge--best {
+  background-color: var(--color-teal-tint);
+  border-color: rgba(20, 184, 166, 0.35);
+  color: #0F766E;
+}
+
+.habit-percent {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-navy);
+}
+
+.progress-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.progress-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+/* Static Buttons */
+.btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  padding: 12px var(--space-2);
+  border-radius: var(--radius-control);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  border: 1px solid transparent;
+  cursor: default;
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.btn-complete {
+  background-color: var(--color-navy);
+  color: var(--color-surface);
+}
+
+.btn-complete:hover {
+  background-color: var(--color-navy-light);
+}
+
+.btn-completed {
+  background-color: var(--color-teal-tint);
+  border-color: rgba(20, 184, 166, 0.35);
+  color: #0F766E;
+}
+
+.btn:focus-visible,
+.nav-link:focus-visible,
+.footer-credit a:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 2px;
+}
+
+/* Insight Card (balances the 3x2 grid on desktop) */
+.insight-card {
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-2);
+  background: linear-gradient(155deg, #F0FDFA 0%, #FFFFFF 55%, #F8FAFC 100%);
+  border: 1px dashed rgba(20, 184, 166, 0.5);
+}
+
+.insight-badge {
+  align-self: flex-start;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-teal-soft);
+  color: #115E59;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.insight-title {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--color-navy);
+}
+
+.insight-text {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+.insight-text strong {
+  color: var(--color-navy);
+}
+
+.insight-footer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: 1px solid rgba(20, 184, 166, 0.22);
+}
+
+.insight-metric {
+  display: flex;
+  flex-direction: column;
+}
+
+.insight-metric-value {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--color-navy);
+  letter-spacing: -0.02em;
+}
+
+.insight-metric-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   9. Weekly Consistency Bar Chart (Pure CSS)
+   -------------------------------------------------------------------------- */
+.weekly-card {
+  padding: var(--space-3);
+}
+
+.weekly-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.bar-chart {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--space-1);
+  align-items: end;
+}
+
+.bar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.bar-value {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.bar-track {
+  width: 100%;
+  max-width: 48px;
+  height: 120px;
+  border-radius: var(--radius-control);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  padding: 2px;
+}
+
+.bar-fill {
+  width: 100%;
+  border-radius: 6px;
+  background: linear-gradient(180deg, var(--color-navy-muted) 0%, var(--color-navy) 100%);
+}
+
+.bar-fill--accent {
+  background: linear-gradient(180deg, #2DD4BF 0%, var(--color-teal-dark) 100%);
+}
+
+.bar-fill--60 { height: 60%; }
+.bar-fill--80 { height: 80%; }
+.bar-fill--86 { height: 86%; }
+.bar-fill--100 { height: 100%; }
+
+.bar-day {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.bar-col--today .bar-day,
+.bar-col--today .bar-value {
+  color: var(--color-teal-dark);
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   10. Footer
+   -------------------------------------------------------------------------- */
+.site-footer {
+  background-color: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  padding: var(--space-3) 0;
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1);
+  text-align: center;
+}
+
+.footer-brand {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.footer-brand strong {
+  color: var(--color-navy);
+}
+
+.footer-credit {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.footer-credit a {
+  color: var(--color-teal-dark);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: rgba(13, 148, 136, 0.4);
+  text-underline-offset: 3px;
+}
+
+.footer-credit a:hover {
+  color: var(--color-navy);
+  text-decoration-color: var(--color-navy);
+}
+
+/* --------------------------------------------------------------------------
+   11. Responsive Breakpoints
+   -------------------------------------------------------------------------- */
+
+/* Very compact mobile tweak (<= 480px, e.g., 360px) */
+@media (max-width: 480px) {
+  .header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .header-meta {
+    order: 2;
+    width: 100%;
+  }
+
+  .site-nav {
+    order: 3;
+    width: 100%;
+  }
+
+  .brand-name {
+    font-size: 18px;
+  }
+
+  .date-pill {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+
+  .nav-list {
+    justify-content: space-between;
+    gap: 2px;
+  }
+
+  .nav-link {
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+
+  .hero {
+    padding: var(--space-2);
+  }
+
+  .hero-title {
+    font-size: 24px;
+  }
+
+  .stat-card,
+  .habit-card,
+  .insight-card,
+  .weekly-card {
+    padding: var(--space-2);
+  }
+
+  .bar-chart {
+    gap: 4px;
+  }
+
+  .bar-track {
+    height: 96px;
+  }
+}
+
+/* Tablet (>= 640px, includes 768px) */
+@media (min-width: 640px) {
+  .container {
+    padding: 0 var(--space-3);
+  }
+
+  .nav-list {
+    justify-content: flex-start;
+    gap: var(--space-1);
+  }
+
+  .nav-link {
+    padding: var(--space-1) 12px;
+    font-size: 14px;
+  }
+
+  .hero {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-4);
+  }
+
+  .hero-title {
+    font-size: 32px;
+  }
+
+  .hero-badge {
+    align-self: center;
+    flex-shrink: 0;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+
+  .habits-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  .bar-chart {
+    gap: var(--space-2);
+  }
+
+  .bar-track {
+    height: 144px;
+  }
+
+  .footer-inner {
+    flex-direction: row;
+    text-align: left;
+  }
+}
+
+/* Single-row Header (>= 960px, includes 1280px) */
+@media (min-width: 960px) {
+  .header-inner {
+    flex-wrap: nowrap;
+  }
+
+  .site-nav {
+    order: 2;
+    width: auto;
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .nav-list {
+    justify-content: center;
+    gap: 4px;
+  }
+
+  .header-meta {
+    order: 3;
+  }
+}
+
+/* Desktop (>= 1024px, includes 1280px) */
+@media (min-width: 1024px) {
+  .main-content {
+    padding: var(--space-4) 0 var(--space-8);
+  }
+
+  .stats-grid {
+    gap: var(--space-3);
+  }
+
+  .habits-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  .hero-title {
+    font-size: 36px;
+  }
+
+  .stat-value {
+    font-size: 36px;
+  }
+
+  .weekly-card {
+    padding: var(--space-4);
+  }
+}

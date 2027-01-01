@@ -1,13 +1,433 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Habitly | Bhumika Sood</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Habitly — A clean, responsive daily habit tracking dashboard built with pure HTML5 and CSS3 for the CodGen Frontend Development Internship (Week 1).">
+  <meta name="author" content="Bhumika Sood">
+  <title>Habitly — Daily Habit Dashboard | Bhumika Sood</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/habitly-logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-    <h1>Habitly</h1>
-    <h2>Created by Bhumika Sood</h2>
-    <p>My journey towards building better habits starts here!</p>
+<body id="top">
+  <!-- Skip Link for Accessibility -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Habitly home">
+        <img src="assets/images/habitly-logo.svg" alt="Habitly logo" width="40" height="40" class="brand-logo">
+        <span class="brand-text">
+          <span class="brand-name">Habitly</span>
+          <span class="brand-tagline">Daily Habit Tracker</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link nav-link--active" href="#top">Dashboard</a></li>
+          <li><a class="nav-link" href="#stats">Summary</a></li>
+          <li><a class="nav-link" href="#habits">Habits</a></li>
+          <li><a class="nav-link" href="#weekly">Weekly View</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-meta">
+        <div class="date-pill" aria-label="Current date">
+          <svg class="date-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span>Friday, January 1, 2027</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Dashboard -->
+  <main id="main-content" class="main-content">
+    <div class="container">
+      <!-- Greeting / Hero Section -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <span class="eyebrow">CodGen Frontend Internship · Week 1</span>
+          <h1 id="hero-title" class="hero-title">Welcome back, Bhumika</h1>
+          <p class="hero-subtitle">
+            Stay consistent one day at a time. You have completed <strong>3 of 5</strong> habits today — keep the streak alive.
+          </p>
+        </div>
+        <div class="hero-badge" aria-label="Current daily status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <div class="hero-badge-text">
+            <span class="hero-badge-label">Today's Focus</span>
+            <span class="hero-badge-value">2 habits remaining</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Summary Statistics -->
+      <section id="stats" class="stats-section" aria-labelledby="stats-heading">
+        <div class="section-header">
+          <h2 id="stats-heading" class="section-title">Overview</h2>
+          <span class="section-meta">Static snapshot · Week 1</span>
+        </div>
+
+        <div class="stats-grid">
+          <!-- Stat 1: Done Today -->
+          <article class="card stat-card">
+            <div class="stat-top">
+              <div>
+                <p class="stat-label">Done Today</p>
+                <p class="stat-value">3<span class="stat-value-muted">/5</span></p>
+              </div>
+              <div class="stat-icon stat-icon--teal" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                  <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+              </div>
+            </div>
+            <div class="stat-visual">
+              <div class="segmented-bar" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" aria-label="Daily habits completed: 3 of 5">
+                <span class="segment segment--filled"></span>
+                <span class="segment segment--filled"></span>
+                <span class="segment segment--filled"></span>
+                <span class="segment"></span>
+                <span class="segment"></span>
+              </div>
+              <div class="stat-foot">
+                <span class="stat-pill stat-pill--teal">60% complete</span>
+                <span class="stat-hint">2 left today</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Stat 2: Best Streak -->
+          <article class="card stat-card">
+            <div class="stat-top">
+              <div>
+                <p class="stat-label">Best Streak</p>
+                <p class="stat-value">12 <span class="stat-value-unit">days</span></p>
+              </div>
+              <div class="progress-ring progress-ring--streak" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" aria-label="Best streak progress toward 15-day milestone: 12 of 15 days">
+                <span class="progress-ring-inner">80%</span>
+              </div>
+            </div>
+            <div class="stat-visual">
+              <div class="progress-track" aria-hidden="true">
+                <div class="progress-fill progress-fill--80"></div>
+              </div>
+              <div class="stat-foot">
+                <span class="stat-pill stat-pill--navy">Drinking Water</span>
+                <span class="stat-hint">Goal: 15 days</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Stat 3: This Week -->
+          <article class="card stat-card">
+            <div class="stat-top">
+              <div>
+                <p class="stat-label">This Week</p>
+                <p class="stat-value">78<span class="stat-value-muted">%</span></p>
+              </div>
+              <div class="progress-ring progress-ring--week" role="progressbar" aria-valuenow="78" aria-valuemin="0" aria-valuemax="100" aria-label="Weekly completion rate: 78 percent">
+                <span class="progress-ring-inner">78%</span>
+              </div>
+            </div>
+            <div class="stat-visual">
+              <div class="progress-track" aria-hidden="true">
+                <div class="progress-fill progress-fill--78"></div>
+              </div>
+              <div class="stat-foot">
+                <span class="stat-pill stat-pill--teal">+6% vs last week</span>
+                <span class="stat-hint">5 active habits</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Habit Cards Section -->
+      <section id="habits" class="habits-section" aria-labelledby="habits-heading">
+        <div class="section-header">
+          <div>
+            <h2 id="habits-heading" class="section-title">Daily Habits</h2>
+            <p class="section-subtitle">Track your five core routines across reading, wellness, and learning.</p>
+          </div>
+          <span class="count-badge">5 Habits</span>
+        </div>
+
+        <div class="habits-grid">
+          <!-- Habit 1: Reading Books -->
+          <article class="card habit-card habit-card--done">
+            <div class="habit-card-top">
+              <div class="habit-icon habit-icon--books" aria-hidden="true">📚</div>
+              <span class="habit-status habit-status--done">Done today</span>
+            </div>
+
+            <div class="habit-body">
+              <h3 class="habit-title">Reading Books</h3>
+              <p class="habit-description">Read 20 pages of a non-fiction or frontend engineering book before bed.</p>
+            </div>
+
+            <div class="habit-meta">
+              <span class="streak-badge">
+                <span aria-hidden="true">🔥</span> 8 day streak
+              </span>
+              <span class="habit-percent">85%</span>
+            </div>
+
+            <div class="progress-group">
+              <div class="progress-track" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100" aria-label="Reading Books weekly progress: 85%">
+                <div class="progress-fill progress-fill--85"></div>
+              </div>
+              <div class="progress-caption">
+                <span>Weekly progress</span>
+                <span>17 / 20 pages avg</span>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-completed" aria-label="Reading Books marked complete">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              Completed
+            </button>
+          </article>
+
+          <!-- Habit 2: Drinking Water -->
+          <article class="card habit-card habit-card--done">
+            <div class="habit-card-top">
+              <div class="habit-icon habit-icon--water" aria-hidden="true">💧</div>
+              <span class="habit-status habit-status--done">Done today</span>
+            </div>
+
+            <div class="habit-body">
+              <h3 class="habit-title">Drinking Water</h3>
+              <p class="habit-description">Stay hydrated by drinking 8 glasses (2.5L) of fresh water throughout the day.</p>
+            </div>
+
+            <div class="habit-meta">
+              <span class="streak-badge streak-badge--best">
+                <span aria-hidden="true">🏆</span> 12 day streak
+              </span>
+              <span class="habit-percent">100%</span>
+            </div>
+
+            <div class="progress-group">
+              <div class="progress-track" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Drinking Water weekly progress: 100%">
+                <div class="progress-fill progress-fill--100"></div>
+              </div>
+              <div class="progress-caption">
+                <span>Weekly progress</span>
+                <span>8 / 8 glasses avg</span>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-completed" aria-label="Drinking Water marked complete">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              Completed
+            </button>
+          </article>
+
+          <!-- Habit 3: Exercise -->
+          <article class="card habit-card">
+            <div class="habit-card-top">
+              <div class="habit-icon habit-icon--exercise" aria-hidden="true">🏃</div>
+              <span class="habit-status habit-status--pending">Pending</span>
+            </div>
+
+            <div class="habit-body">
+              <h3 class="habit-title">Exercise</h3>
+              <p class="habit-description">Complete 30 minutes of brisk walking, cardio, or bodyweight strength training.</p>
+            </div>
+
+            <div class="habit-meta">
+              <span class="streak-badge">
+                <span aria-hidden="true">🔥</span> 5 day streak
+              </span>
+              <span class="habit-percent">65%</span>
+            </div>
+
+            <div class="progress-group">
+              <div class="progress-track" role="progressbar" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100" aria-label="Exercise weekly progress: 65%">
+                <div class="progress-fill progress-fill--65"></div>
+              </div>
+              <div class="progress-caption">
+                <span>Weekly progress</span>
+                <span>20 / 30 min avg</span>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-complete" aria-label="Complete Exercise habit">
+              Complete
+            </button>
+          </article>
+
+          <!-- Habit 4: Meditation -->
+          <article class="card habit-card">
+            <div class="habit-card-top">
+              <div class="habit-icon habit-icon--meditation" aria-hidden="true">🧘</div>
+              <span class="habit-status habit-status--pending">Pending</span>
+            </div>
+
+            <div class="habit-body">
+              <h3 class="habit-title">Meditation</h3>
+              <p class="habit-description">Practice 10 minutes of quiet mindful breathing to clear focus and reduce stress.</p>
+            </div>
+
+            <div class="habit-meta">
+              <span class="streak-badge">
+                <span aria-hidden="true">🔥</span> 6 day streak
+              </span>
+              <span class="habit-percent">60%</span>
+            </div>
+
+            <div class="progress-group">
+              <div class="progress-track" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" aria-label="Meditation weekly progress: 60%">
+                <div class="progress-fill progress-fill--60"></div>
+              </div>
+              <div class="progress-caption">
+                <span>Weekly progress</span>
+                <span>6 / 10 min avg</span>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-complete" aria-label="Complete Meditation habit">
+              Complete
+            </button>
+          </article>
+
+          <!-- Habit 5: Learning Coding -->
+          <article class="card habit-card habit-card--done">
+            <div class="habit-card-top">
+              <div class="habit-icon habit-icon--coding" aria-hidden="true">💻</div>
+              <span class="habit-status habit-status--done">Done today</span>
+            </div>
+
+            <div class="habit-body">
+              <h3 class="habit-title">Learning Coding</h3>
+              <p class="habit-description">Spend 45 minutes mastering semantic HTML5, CSS Grid, and responsive layouts.</p>
+            </div>
+
+            <div class="habit-meta">
+              <span class="streak-badge">
+                <span aria-hidden="true">🔥</span> 9 day streak
+              </span>
+              <span class="habit-percent">80%</span>
+            </div>
+
+            <div class="progress-group">
+              <div class="progress-track" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" aria-label="Learning Coding weekly progress: 80%">
+                <div class="progress-fill progress-fill--80"></div>
+              </div>
+              <div class="progress-caption">
+                <span>Weekly progress</span>
+                <span>36 / 45 min avg</span>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-completed" aria-label="Learning Coding marked complete">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              Completed
+            </button>
+          </article>
+
+          <!-- Summary Insight Tile (Non-habit card to balance 3x2 desktop grid) -->
+          <aside class="card insight-card" aria-labelledby="insight-title">
+            <div class="insight-badge">Week 1 Momentum</div>
+            <h3 id="insight-title" class="insight-title">You're 78% of the way to a standout week</h3>
+            <p class="insight-text">
+              Complete <strong>Exercise</strong> and <strong>Meditation</strong> today to reach a perfect 5/5 daily score and boost your weekly consistency.
+            </p>
+            <div class="insight-footer">
+              <div class="insight-metric">
+                <span class="insight-metric-value">40</span>
+                <span class="insight-metric-label">Total Streak Days</span>
+              </div>
+              <div class="insight-metric">
+                <span class="insight-metric-value">3 / 5</span>
+                <span class="insight-metric-label">Done Today</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Weekly Consistency Section -->
+      <section id="weekly" class="weekly-section" aria-labelledby="weekly-heading">
+        <div class="card weekly-card">
+          <div class="weekly-header">
+            <div>
+              <h2 id="weekly-heading" class="section-title">Weekly Consistency</h2>
+              <p class="section-subtitle">Daily completion snapshot across all 5 habits (Mon – Sun)</p>
+            </div>
+            <span class="stat-pill stat-pill--teal">Average: 78%</span>
+          </div>
+
+          <div class="bar-chart" role="img" aria-label="Weekly completion bar chart averaging 78 percent across Monday through Sunday">
+            <div class="bar-col">
+              <span class="bar-value">80%</span>
+              <div class="bar-track"><div class="bar-fill bar-fill--80"></div></div>
+              <span class="bar-day">Mon</span>
+            </div>
+            <div class="bar-col">
+              <span class="bar-value">100%</span>
+              <div class="bar-track"><div class="bar-fill bar-fill--100"></div></div>
+              <span class="bar-day">Tue</span>
+            </div>
+            <div class="bar-col">
+              <span class="bar-value">60%</span>
+              <div class="bar-track"><div class="bar-fill bar-fill--60"></div></div>
+              <span class="bar-day">Wed</span>
+            </div>
+            <div class="bar-col">
+              <span class="bar-value">80%</span>
+              <div class="bar-track"><div class="bar-fill bar-fill--80"></div></div>
+              <span class="bar-day">Thu</span>
+            </div>
+            <div class="bar-col bar-col--today">
+              <span class="bar-value">60%</span>
+              <div class="bar-track"><div class="bar-fill bar-fill--60 bar-fill--accent"></div></div>
+              <span class="bar-day">Fri</span>
+            </div>
+            <div class="bar-col">
+              <span class="bar-value">80%</span>
+              <div class="bar-track"><div class="bar-fill bar-fill--80"></div></div>
+              <span class="bar-day">Sat</span>
+            </div>
+            <div class="bar-col">
+              <span class="bar-value">86%</span>
+              <div class="bar-track"><div class="bar-fill bar-fill--86"></div></div>
+              <span class="bar-day">Sun</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-brand">
+        <strong>Habitly</strong> — Crafted by Bhumika Sood with pure HTML5 &amp; CSS3
+      </p>
+      <p class="footer-credit">
+        Built with the CodGen Frontend Internship | <a href="https://codgen.in" target="_blank" rel="noopener noreferrer">codgen.in</a>
+      </p>
+    </div>
+  </footer>
 </body>
 </html>
